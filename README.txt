@@ -30,18 +30,20 @@ files. Use north-up, single-band elevation GeoTIFFs in the same projected
 metre-based coordinate system. British National Grid (EPSG:27700) is valid.
 Use DTM for bare ground or DSM for elevations that include surface objects.
 
-The import window displays tile footprints in their projected positions.
-Click a footprint or its checkbox to toggle the tile. Use Sample Spacing to
+The import window displays low-resolution shaded previews in their projected
+positions. Click a preview or its checkbox to toggle the tile. Use Sample Spacing to
 choose a target between 1 and 64 metres. It starts at 16 metres. The sample
-count below the slider updates before any raster pixels are loaded. Disabled
-tiles do not have their pixels read. Coarser spacing averages elevation
+count below the slider estimates the terrain cook. Thumbnails use a separate,
+small preview read. Disabled tiles are skipped when cooking the heightfield.
+Coarser spacing averages elevation
 samples while keeping tile boundaries fixed. Actual spacing can vary slightly
 so the samples fit the original bounds. The importer does not upsample.
 
 The import creates one Geometry object with a terrain_tiles source SOP and
 a display_terrain visualization SOP. Each enabled tile emits separate height,
 mask, and nodata volumes with a stable integer tile attribute and a tile_NNNN
-primitive group. Use Edit Tile Map on terrain_tiles to change the selection.
+primitive group. Use Edit Tile Map on terrain_tiles to reopen the preview and
+change the selection or spacing after import, including after reopening a HIP.
 
 One Houdini unit represents one metre. X increases eastward, Z increases
 southward, and Y is up. The first import anchors the scene at the westernmost
