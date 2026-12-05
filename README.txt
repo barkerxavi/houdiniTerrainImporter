@@ -49,6 +49,11 @@ One Houdini unit represents one metre. X increases eastward, Z increases
 southward, and Y is up. The first import anchors the scene at the westernmost
 and northernmost edges of the selected files. Subsequent imports reuse that
 origin. The CRS and origin are stored in /obj user data and in the source SOP.
+For British National Grid tiles (EPSG:27700), check Use British National Grid
+Coordinates to emit X = easting, Z = negative northing and Y = elevation.
+Uncheck it to use the scene's local origin again. For older tiled nodes, open
+Edit Tile Map and click Apply once to add the checkbox to the node. Hover a
+tile in the map to see its projected north-west corner coordinates.
 
 Source pixels marked NoData, or containing non-finite values, have zero
 height and are marked 1 in the nodata layer. The standard mask layer starts
